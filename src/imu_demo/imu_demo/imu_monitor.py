@@ -18,7 +18,7 @@ class ImuMonitor(Node):
         smooth_az = sum(self.az_window) / len(self.az_window)
 
         # Recover yaw/tilt angle from quaternion (qz, qw)
-        angle_rad = 2.0 * math.atan2(msg.orientation.z, msg.orientation.w)
+        angle_rad = 2.0 * math.atan2(msg.orientation.y, msg.orientation.w)
         angle_deg = math.degrees(angle_rad)
 
         self.count += 1
