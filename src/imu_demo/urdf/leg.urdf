@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot name="simple_leg">
+
+  <material name="blue"><color rgba="0.2 0.45 0.85 1.0"/></material>
+  <material name="orange"><color rgba="0.95 0.5 0.15 1.0"/></material>
+  <material name="gray"><color rgba="0.6 0.6 0.6 1.0"/></material>
+
+  <link name="world"/>
+
+  <joint name="hip_joint" type="revolute">
+    <parent link="world"/>
+    <child link="thigh_link"/>
+    <origin xyz="0 0 1.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="2.0"/>
+  </joint>
+
+  <link name="thigh_link">
+    <visual>
+      <origin xyz="0 0 -0.22" rpy="0 0 0"/>
+      <geometry><cylinder length="0.44" radius="0.055"/></geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <joint name="knee_joint" type="revolute">
+    <parent link="thigh_link"/>
+    <child link="shin_link"/>
+    <origin xyz="0 0 -0.44" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="2.2" effort="10" velocity="2.0"/>
+  </joint>
+
+  <link name="shin_link">
+    <visual>
+      <origin xyz="0 0 -0.21" rpy="0 0 0"/>
+      <geometry><cylinder length="0.42" radius="0.042"/></geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+
+</robot>
